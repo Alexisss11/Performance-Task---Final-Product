@@ -1,1 +1,16 @@
+# Performance task
 
+
+user = input("What is your name?:")
+print(f"Hello {user}! Today is a new day!")
+day = input("What day is it?")
+print(f"Okay it is {day}")
+
+
+to_do = []
+print("Your to do list is empty today.")
+input("Would you like to add something")
+def list():
+    if 
+# to do today: emoty
+# you have to add it
