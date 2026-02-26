@@ -1,22 +1,46 @@
- # Performance task
-print("Your To Do List") #prints "Your To Do List"
-print("----------------------------------------------") #Prints a line to seperate the title and inputs
-user = input("What is your name?:") # Asks the user for their name
-print(f"Hello {user}! Today is a new day!") #prints "Hello 'user'! Today is a new say!"
-day = input("What day is it?") #asks the user for the date
+#Performance Task
+task_list = [] #creates an empty list
+def manage_list(task_list): #creates a function called manage_list
+    print("\nWhat would you like to do?") # asks the user what they want to do 
+    print("1. Add a task") #gives option 1
+    print("2. Remove a task")#gives option 2
+    print("3. View list")#gives option 3
 
-print(f"Your to do list is empty for {day}.") #Tells the user that their to-do list for that day is empty
+    choice = input("Enter 1, 2, or 3: ") #asks the user to input what option they want
 
-to_do = [] #creates a list that is empty for the user's to-do list
-answer = input("Would you like to add something to your to do list? (yes/no):").lower() #asks the user if they would like to add something new to there to-do list
-def to_do_list(answer): #creates a function called 'to_do_list'
-    if answer == "yes": #adds selection into the program 
-        task = input("What would you like to add?") #asks the user what they would like to add to their to-do list
-        to_do.append(task) #appends the to_do list and adds the task that the user inputed
-        print(f"To Do List: ", (to_do))   #prints the updated to_do list for the user
-        choice = input("Would you like to add something else? (yes/no): ").lower() #asks the user if they would like to add something new 
-        to_do_list(choice) 
+    if choice == "1": #defines what choice 1 is and does
+        new_task = input("Enter a task to add: ") #asks the user what task they want to add
+        task_list.append(new_task)# adds the new task
+        print("Task added!")
+        manage_list(task_list) #brings back the user back to the options
+
+    elif choice == "2": #defines what choice 2 is and does
+        if len(task_list) == 0: #if the list is empty/ items in the list = 0
+            print("Your list is empty.") 
+        else:
+            print("\nYour Tasks:") #prints the list
+            for i in range(len(task_list)): 
+                print(f"{i + 1}. {task_list[i]}") #puts how many tasks are in the list
+
+            remove_index = int(input("Enter the number of the task to remove: ")) - 1 #removes a task
+            
+            if 0 <= remove_index < len(task_list): 
+                removed = task_list.pop(remove_index) # removes number item that you sleected from the list
+                print(f"{removed} was removed.") #Prints out the item you removed
+                manage_list(task_list) #calls function again
+            else:
+                print("Invalid choice.") # displays if the user types something other than number
+
+    elif choice == "3": #Runs if the user selects option "3"
+        if len(task_list) == 0: #$checks if the list has any items in it
+            print("Your list is empty.") # if list has 0 itmes in it, will display this text to let the user know
+        else:
+            print("\nYour Tasks:") #prints out Your task
+            for task in task_list:
+                print(f"• {task}") # prints out your lkst of task
+                manage_list(task_list) #calls function again
+
     else:
-        print("Okay, Have a productive day!") #if the user is done adding items to their to_do list then it prints "Okay, Have a productive day!"
-
-to_do_list(answer)
+        print("Invalid option.") #displays if the user types something other than 1, 2, or 3
+    
+manage_list(task_list) #calls the defining function
